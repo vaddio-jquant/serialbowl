@@ -1,6 +1,6 @@
-# Serial Desk
+# SerialBowl
 
-A localhost-first web interface for connecting to serial devices. The Node service owns each serial connection, shares live output and input with connected browser clients, and periodically appends per-port JSONL logs under `logs/`.
+A web interface for connecting to serial devices. The Node service owns each serial connection, shares live output and input with connected browser clients, and periodically appends per-port JSONL logs under `logs/`.
 
 ## Requirements
 
@@ -14,9 +14,9 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal. The serial service listens on `127.0.0.1:3001`; Vite proxies its API and WebSocket traffic. For a production build, run `npm run build`; `npm start` starts the serial service.
+By default, both services listen on all network interfaces. To connect from another device on the same network, open `http://<host-LAN-IP>:5173` (on Linux, `hostname -I` prints host addresses). Vite proxies API and WebSocket traffic to the serial service on port 3001. Allow ports 5173 and 3001 through the host firewall if needed. For a production build, run `npm run build`; `npm start` starts only the serial service.
 
-The service is bound to localhost by default. To expose it to other machines on a trusted network, set `HOST` to the desired interface and configure appropriate network access controls. Every connected browser client shares access to an open port. A port can only be opened at one baud rate at a time. Serial connections stay open on the host when browser clients disconnect; use **Close port** to close the hardware connection for all clients.
+Only expose SerialBowl on a trusted network: connected browser clients share access to open serial ports and can send data to them. Set `HOST` to a specific interface IP to restrict the serial service's binding. A port can only be opened at one baud rate at a time. Serial connections stay open on the host when browser clients disconnect; use **Close port** to close the hardware connection for all clients.
 
 ## Input and logs
 

@@ -451,9 +451,9 @@ export default function App() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="#" aria-label="Serial Console home">
+        <a className="brand" href="#" aria-label="SerialBowl home">
           <span className="brand-mark"><span /></span>
-          <span>serial<span className="brand-light">desk</span></span>
+          <span>Serial<span className="brand-light">Bowl</span></span>
         </a>
         <div className="topbar-right">
           <span className="server-state">
@@ -678,7 +678,7 @@ export default function App() {
                   </div>
                 )}
               </div>
-              <div className="welcome-coordinates">SERIALDESK <span>·</span> 01</div>
+              <div className="welcome-coordinates">SERIALBOWL <span>·</span> 01</div>
             </div>
           )}
           {renamingPort && (

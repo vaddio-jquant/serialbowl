@@ -6,7 +6,7 @@ import express from 'express';
 import { SerialPort } from 'serialport';
 import { WebSocket, WebSocketServer } from 'ws';
 
-const host = process.env.HOST ?? '127.0.0.1';
+const host = process.env.HOST ?? '0.0.0.0';
 const port = Number(process.env.PORT ?? 3001);
 const logDirectory = resolve(process.env.SERIAL_LOG_DIR ?? 'logs');
 const portNamesPath = resolve(logDirectory, 'port-names.json');
@@ -416,7 +416,7 @@ async function handleMessage(socket: WebSocket, rawMessage: string): Promise<voi
 await mkdir(logDirectory, { recursive: true });
 await loadPortNames();
 httpServer.listen(port, host, () => {
-  console.log(`Serial Console server listening at http://${host}:${port}`);
+  console.log(`SerialBowl server listening at http://${host}:${port}`);
   console.log(`Serial logs are stored in ${logDirectory}`);
 });
 
